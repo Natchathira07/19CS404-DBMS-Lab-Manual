@@ -38,123 +38,281 @@ DROP VIEW view_name;
 
 **Question 1**
 --
--- Paste Question 1 here
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose AGE is LESS than $30
+
+Sample table: CUSTOMERS
+
+ID          NAME        AGE         ADDRESS     SALARY
+----------  ----------  ----------  ----------  ----------
+
+1          Ramesh     32              Ahmedabad     2000
+2          Khilan        25              Delhi                 1500
+3          Kaushik      23              Kota                  2000
+4          Chaitali       25             Mumbai            6500
+5          Hardik        27              Bhopal              8500
+6          Komal         22              Hyderabad       4500
+
+7           Muffy          24              Indore            10000
+
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT *
+FROM CUSTOMERS
+WHERE AGE < 30;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1163" height="605" alt="image" src="https://github.com/user-attachments/assets/5bbc1d07-7b5c-4775-ac7b-1320146c8cb7" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is greater than $4500.
+
+Sample table: CUSTOMERS
+
+ID          NAME        AGE         ADDRESS     SALARY
+----------  ----------  ----------  ----------  ----------
+
+1          Ramesh     32              Ahmedabad     2000
+2          Khilan        25              Delhi                 1500
+3          Kaushik      23              Kota                  2000
+4          Chaitali       25             Mumbai            6500
+5          Hardik        27              Bhopal              8500
+6          Komal         22              Hyderabad       4500
+
+7           Muffy          24              Indore            10000
+
+
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT *
+FROM CUSTOMERS
+WHERE SALARY > 4500;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1135" height="480" alt="image" src="https://github.com/user-attachments/assets/f28562f7-e087-4142-aca5-bfa95b8b8554" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+Write a SQL query to Identify customers whose city is different from the city of the customer with the highest ID
+
+SAMPLE TABLE: customer
+
+name             type
+---------------  ---------------
+id               INTEGER
+name             TEXT
+city             TEXT
+email            TEXT
+phone            INTEGER
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT *
+FROM customer
+WHERE city <> (
+    SELECT city
+    FROM customer
+    WHERE id = (SELECT MAX(id) FROM customer)
+);
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1287" height="535" alt="image" src="https://github.com/user-attachments/assets/04c39461-05ed-45d7-b3bb-dddc3ac3fe63" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to Find employees who have an age less than the average age of employees with incomes over 1 million
+
+Employee Table
+
+name             type
+
+------------   ---------------
+
+id                    INTEGER
+
+name              TEXT
+
+age                 INTEGER
+
+city                 TEXT
+
+income           INTEGER
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT *
+FROM Employee
+WHERE age < (
+    SELECT AVG(age)
+    FROM Employee
+    WHERE income > 1000000
+);
 ```
 
 **Output:**
+<img width="1293" height="458" alt="image" src="https://github.com/user-attachments/assets/3caf02e3-2b78-4ae0-99ae-8f751056689d" />
 
-![Output4](output.png)
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+From the following tables write a SQL query to find salespeople who had more than one customer. Return salesman_id and name.
 
+salesman table
+
+name                 type
+---------------   ---------------
+salesman_id       numeric(5)
+name                  varchar(30)
+city                     varchar(15)
+commission       decimal(5,2)
+
+customer table
+
+name              type
+-----------       ----------
+customer_id   int
+cust_name     text
+city                text
+grade            int
+salesman_id  int
 ```sql
--- Paste your SQL code below for Question 5
+SELECT s.salesman_id, s.name
+FROM salesman s
+JOIN customer c
+ON s.salesman_id = c.salesman_id
+GROUP BY s.salesman_id, s.name
+HAVING COUNT(c.customer_id) > 1;
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="770" height="512" alt="image" src="https://github.com/user-attachments/assets/ccd2b05d-2162-4464-bd2a-92fdb311b7b7" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write a SQL query to Retrieve the medications with dosages equal to the highest dosage
+
+Table Name: Medications (attributes: medication_id, medication_name, dosage)
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT *
+FROM Medications
+WHERE dosage = (
+    SELECT MAX(dosage)
+    FROM Medications
+);6
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="960" height="435" alt="image" src="https://github.com/user-attachments/assets/a8416f63-7213-4049-8b48-1d85b64e010d" />
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query to Retrieve the medications with dosages equal to the lowest dosage
+
+Table Name: Medications (attributes: medication_id, medication_name, dosage)
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT *
+FROM Medications
+WHERE dosage = (
+    SELECT MIN(dosage)
+    FROM Medications
+);
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="863" height="437" alt="image" src="https://github.com/user-attachments/assets/6730ca37-4d91-4376-8d4e-0127569bb980" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+Write a SQL query that retrieve all the columns from the table "Grades", where the grade is equal to the maximum grade achieved in each subject.
+
+Sample table: GRADES (attributes: student_id, student_name, subject, grade)
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT *
+FROM Grades g
+WHERE grade = (
+    SELECT MAX(grade)
+    FROM Grades
+    WHERE subject = g.subject
+);
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1283" height="457" alt="image" src="https://github.com/user-attachments/assets/6ef3b99d-0fc0-476b-9262-4fba0af77360" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose Address as Delhi
+
+Sample table: CUSTOMERS
+
+ID          NAME        AGE         ADDRESS     SALARY
+----------  ----------  ----------  ----------  ----------
+
+1          Ramesh     32              Ahmedabad     2000
+2          Khilan        25              Delhi                 1500
+3          Kaushik      23              Kota                  2000
+4          Chaitali       25             Mumbai            6500
+5          Hardik        27              Bhopal              8500
+6          Komal         22              Hyderabad       4500
+
+7           Muffy          24              Indore            10000
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT *
+FROM CUSTOMERS
+WHERE ADDRESS = 'Delhi';
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1121" height="407" alt="image" src="https://github.com/user-attachments/assets/dc1eff30-87b0-4281-8a7e-f0f6ccf3580e" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+Write a SQL query to Retrieve the names and cities of customers who have the same city as customers with IDs 3 and 7
+
+SAMPLE TABLE: customer
+
+name             type
+---------------  ---------------
+id               INTEGER
+name             TEXT
+city             TEXT
+email            TEXT
+phone            INTEGER
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT name, city
+FROM customer
+WHERE city IN (
+    SELECT city
+    FROM customer
+    WHERE id IN (3, 7)
+);
 ```
 
 **Output:**
 
-![Output10](output.png)
+
+<img width="565" height="530" alt="image" src="https://github.com/user-attachments/assets/8c93fb18-6699-4e79-8789-3025e73e386f" />
 
 
 ## RESULT
