@@ -3,7 +3,6 @@
 ## AIM
 To write and execute simple PL/SQL programs using variables, loops, and conditional statements.
 
-
 ## THEORY
 
 PL/SQL, which stands for Procedural Language extensions to the Structured Query Language (SQL). It is a combination of SQL along with the procedural features of programming languages.
@@ -37,6 +36,23 @@ END;
 **Expected Output:**  
 Greater number is: 80
 
+## QUERY 
+```
+DECLARE
+    num1 NUMBER := 50;
+    num2 NUMBER := 80;
+BEGIN
+    IF num1 > num2 THEN
+        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || num1);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || num2);
+    END IF;
+END;
+/
+```
+## OUTPUT
+<img width="713" height="272" alt="image" src="https://github.com/user-attachments/assets/9d74a426-fd43-489e-b8fa-02db9be31125" />
+
 ---
 
 ## 2. Write a PL/SQL program to Calculate Sum of First N Natural Numbers
@@ -49,6 +65,25 @@ Greater number is: 80
 
 **Expected Output:**  
 Sum of first 10 natural numbers is: 55
+
+## QUERY:
+```
+DECLARE
+    n NUMBER := 10;
+    sum NUMBER := 0;
+    i NUMBER := 1;
+BEGIN
+    WHILE i <= n LOOP
+        sum := sum + i;
+        i := i + 1;
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('Sum of first ' || n || ' natural numbers is: ' || sum);
+END;
+/
+```
+## OUTPUT:
+<img width="822" height="306" alt="image" src="https://github.com/user-attachments/assets/f04e00db-ec9d-42d9-b9c4-38a15beed513" />
 
 ---
 
@@ -64,7 +99,32 @@ Sum of first 10 natural numbers is: 55
 n = 7  
 Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
 
----
+## QUERY:
+```
+DECLARE
+    n NUMBER := 7;
+    a NUMBER := 0;
+    b NUMBER := 1;
+    c NUMBER;
+BEGIN
+    DBMS_OUTPUT.PUT('Fibonacci sequence: ');
+
+    FOR i IN 1..n LOOP
+        DBMS_OUTPUT.PUT(a || ' ');
+
+        c := a + b;
+        a := b;
+        b := c;
+    END LOOP;
+
+    DBMS_OUTPUT.NEW_LINE;
+END;
+/
+```
+## OUTPUT:
+
+---<img width="688" height="267" alt="image" src="https://github.com/user-attachments/assets/ea70f30d-77db-4376-ab6a-635f2dc80712" />
+
 
 ## 4. Write a PL/SQL Program to display the number in Reverse Order
 
@@ -76,6 +136,26 @@ Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
 **Expected Output:**  
 n = 1535  
 Reversed number is 5351
+
+## QUERY:
+```
+DECLARE
+    n NUMBER := 1535;
+    rev NUMBER := 0;
+    digit NUMBER;
+BEGIN
+    WHILE n > 0 LOOP
+        digit := MOD(n, 10);
+        rev := rev * 10 + digit;
+        n := TRUNC(n / 10);
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('Reversed number is: ' || rev);
+END;
+/
+```
+## OUTPUT:
+<img width="777" height="315" alt="image" src="https://github.com/user-attachments/assets/4c79f545-77d4-4bc0-b052-0136fed0a40a" />
 
 ---
 
@@ -89,6 +169,29 @@ Reversed number is 5351
 **Expected Output:**  
 a = 10, b = 9, c = 15  
 Largest of three number is 15
+
+## QUERY:
+```
+DECLARE
+    a NUMBER := 10;
+    b NUMBER := 9;
+    c NUMBER := 15;
+    largest NUMBER;
+BEGIN
+    IF a >= b AND a >= c THEN
+        largest := a;
+    ELSIF b >= a AND b >= c THEN
+        largest := b;
+    ELSE
+        largest := c;
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE('Largest of three numbers is: ' || largest);
+END;
+/
+```
+## OUTPUT:
+<img width="607" height="222" alt="image" src="https://github.com/user-attachments/assets/57285482-f262-4019-a7d2-ce28fd772ea7" />
 
 ## RESULT
 Thus, the PL/SQL programs using variables, conditionals, and loops were executed successfully.
